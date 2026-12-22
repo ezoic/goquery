@@ -226,7 +226,7 @@ func TestSingle(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	text := doc.FindMatcher(Single("div")).Text()
+	text := doc.FindMatcher(Single("div")).TextGlued("")
 	if text != "1" {
 		t.Fatalf("want %q, got %q", "1", text)
 	}
@@ -241,14 +241,14 @@ func TestSingle(t *testing.T) {
 	// Here, the Single has no effect as the selector is used to filter
 	// from the existing selection, not to find nodes in the document.
 	divs := doc.Find("div")
-	text = divs.FilterMatcher(Single(".a")).Text()
+	text = divs.FilterMatcher(Single(".a")).TextGlued("")
 	if text != "23" {
 		t.Fatalf("want %q, got %q", "23", text)
 	}
 
 	classA := cascadia.MustCompile(".a")
 	classB := cascadia.MustCompile(".b")
-	text = doc.FindMatcher(classB).AddMatcher(SingleMatcher(classA)).Text()
+	text = doc.FindMatcher(classB).AddMatcher(SingleMatcher(classA)).TextGlued("")
 	if text != "142" {
 		t.Fatalf("want %q, got %q", "142", text)
 	}
