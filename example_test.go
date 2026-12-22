@@ -98,11 +98,11 @@ func ExampleSingle() {
 
 	// By default, the selector string selects all matching nodes
 	multiSel := doc.Find("div")
-	fmt.Println(multiSel.Text())
+	fmt.Println(multiSel.TextGlued(""))
 
 	// Using goquery.Single, only the first match is selected
 	singleSel := doc.FindMatcher(goquery.Single("div"))
-	fmt.Println(singleSel.Text())
+	fmt.Println(singleSel.TextGlued(""))
 
 	// Output:
 	// 123
