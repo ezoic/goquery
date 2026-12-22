@@ -57,14 +57,15 @@ func (s *Selection) SetAttr(attrName, val string) *Selection {
 	return s
 }
 
-// Text gets the combined text contents of each element in the set of matched
-// elements, including their descendants.
+// Text returns the descendant text with a space after every text node.
+// This fork separates words across tags. Use TextGlued("") for the original
+// concatenated text.
 func (s *Selection) Text() string {
 	return s.TextGlued(" ")
 }
 
-// Text gets the combined text contents of each element in the set of matched
-// elements, including their descendants.
+// TextGlued appends glue after each text node, including the last one.
+// It preserves all whitespace already present in the nodes.
 func (s *Selection) TextGlued(glue string) string {
 	var buf bytes.Buffer
 

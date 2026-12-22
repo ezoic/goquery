@@ -74,15 +74,35 @@ func TestSetAttr2(t *testing.T) {
 	}
 }
 
-func TestText(t *testing.T) {
-	txt := Doc().Find("h1").Text()
+func TestTextSeparatesWordsAcrossTags(t *testing.T) {
+	doc, err := NewDocumentFromReader(strings.NewReader(`<p>One<b>two</b>three</p><p> four</p>`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	paragraphs := doc.Find("p")
+	if got := paragraphs.Text(); got != "One two three  four " {
+		t.Errorf("Text() = %q", got)
+	}
+	if got := paragraphs.TextGlued("|"); got != "One|two|three| four|" {
+		t.Errorf("TextGlued with custom glue = %q", got)
+	}
+	if got := paragraphs.TextGlued(""); got != "Onetwothree four" {
+		t.Errorf("TextGlued with empty glue = %q", got)
+	}
+	if got := doc.Find("aside").Text(); got != "" {
+		t.Errorf("empty selection = %q", got)
+	}
+}
+
+func TestTextGluedHeading(t *testing.T) {
+	txt := Doc().Find("h1").TextGlued("")
 	if strings.Trim(txt, " \n\r\t") != "Provok.in" {
 		t.Errorf("Expected text to be Provok.in, found %s.", txt)
 	}
 }
 
-func TestText2(t *testing.T) {
-	txt := Doc().Find(".hero-unit .container-fluid .row-fluid:nth-child(1)").Text()
+func TestTextGluedContainer(t *testing.T) {
+	txt := Doc().Find(".hero-unit .container-fluid .row-fluid:nth-child(1)").TextGlued("")
 	if ok, e := regexp.MatchString(`^\s+Provok\.in\s+Prove your point.\s+$`, txt); !ok || e != nil {
 		t.Errorf("Expected text to be Provok.in Prove your point., found %s.", txt)
 		if e != nil {
